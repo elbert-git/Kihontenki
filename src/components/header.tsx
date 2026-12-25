@@ -11,20 +11,20 @@ function Hamburger() {
     >
       <path
         d="M3.49998 6H28.5"
-        stroke-width={strokeWidth}
-        stroke-linecap="round"
+        strokeWidth={strokeWidth}
+        strokeLinecap="round"
         stroke="black"
       />
       <path
         d="M3.49998 16H28.5"
-        stroke-width={strokeWidth}
-        stroke-linecap="round"
+        strokeWidth={strokeWidth}
+        strokeLinecap="round"
         stroke="black"
       />
       <path
         d="M3.49998 26H28.5"
-        stroke-width={strokeWidth}
-        stroke-linecap="round"
+        strokeWidth={strokeWidth}
+        strokeLinecap="round"
         stroke="black"
       />
     </svg>

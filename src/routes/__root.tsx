@@ -10,7 +10,6 @@ function RootComponent() {
   return (
     <React.Fragment>
       <Header></Header>
-      <div>Hello "__root"!</div>
       <Outlet />
     </React.Fragment>
   );
