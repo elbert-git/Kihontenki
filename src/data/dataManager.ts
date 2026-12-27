@@ -1,13 +1,20 @@
-import type { UserData } from "./schemas";
+import { addDaysToTimestamp } from "../utils";
+import { dummyData } from "./dummyData";
+import type { CardData, UserData } from "./schemas";
 
 function createDefaultData() {
   return { decks: [] };
 }
 
+function cardLevelToDays(level: number) {
+  const map = [1, 2, 4, 8, 16, 32, 64];
+  return map[level];
+}
+
 export default class DataManager {
   static instance: DataManager | undefined;
   localKey = "flippy";
-  cache: UserData = createDefaultData();
+  cache: UserData = dummyData;
   constructor() {
     // singleton
     if (DataManager.instance) {
@@ -15,16 +22,18 @@ export default class DataManager {
     }
     DataManager.instance = this;
     // load data or init data
-    const rawLoad = localStorage.getItem(this.localKey);
-    if (rawLoad) {
-      this.cache = JSON.parse(rawLoad) as UserData;
-    } else {
-      this.saveToLocal();
-    }
+    // const rawLoad = localStorage.getItem(this.localKey);
+    // if (rawLoad) {
+    //   this.cache = JSON.parse(rawLoad) as UserData;
+    // } else {
+    //   this.saveToLocal();
+    // }
   }
+  // local storage
   saveToLocal() {
     localStorage.setItem(this.localKey, JSON.stringify(this.cache));
   }
+  // create read and update
   readAllDecks() {
     return this.cache.decks;
   }
@@ -43,5 +52,21 @@ export default class DataManager {
     const decks = this.cache.decks.filter((deck) => {
       return deck.id !== id;
     });
+  }
+  // ---
+  getCardsInQueue() {
+    const queue: Array<CardData> = [];
+    this.cache.decks.forEach((deck) => {
+      deck.cards.forEach((card) => {
+        const deadlineToBeInQueue = addDaysToTimestamp(
+          cardLevelToDays(card.level),
+          card.lastInteracted ?? 0,
+        );
+        if (Date.now() > deadlineToBeInQueue) {
+          queue.push(card);
+        }
+      });
+    });
+    return queue;
   }
 }

@@ -98,3 +98,19 @@ body {
   backface-visibility: hidden;
   transform: rotateY(180deg);
 }
+
+.card-fan-root {
+  height: 100%;
+  position: relative;
+}
+
+.card-fan-root .card-holder {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  position: absolute;
+  top: 0px;
+  left: 0px;
+}

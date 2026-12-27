@@ -1,4 +1,5 @@
 import { useEffect, useState, type CSSProperties } from "react";
+import type { CardData } from "../data/schemas";
 
 export function Card(props: { front: string; back: string; width?: string }) {
   const [flipped, setFlipped] = useState(false);
@@ -33,6 +34,28 @@ export function Card(props: { front: string; back: string; width?: string }) {
           ></div>
         </div>
       </div>
+    </div>
+  );
+}
+
+export function CardFan(props: { cards: Array<CardData> }) {
+  const length = props.cards.length;
+  return (
+    <div className="card-fan-root">
+      {props.cards.map((cardData, i) => {
+        return (
+          <div
+            className="card-holder"
+            style={{ left: `${10 * i}%`, transform: `translateX(-10%)` }}
+          >
+            <Card
+              front={cardData.front}
+              back={cardData.back}
+              key={cardData.id}
+            ></Card>
+          </div>
+        );
+      })}
     </div>
   );
 }

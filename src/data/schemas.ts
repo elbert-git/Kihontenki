@@ -1,14 +1,14 @@
-export type Card = {
+export type CardData = {
   id: string;
   front: string;
   back: string;
-  lastInteracted?: EpochTimeStamp;
-  level: Number;
+  lastInteracted?: number;
+  level: number;
 };
 
 export type Deck = {
   id: string;
-  cards: Array<Card>;
+  cards: Array<CardData>;
   name: string;
 };
 
