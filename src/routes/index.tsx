@@ -1,14 +1,16 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import "../styles/homepage.css";
 import { MyButton } from "../components/MyButton";
 import DataManager from "../data/dataManager";
 import { CardFan } from "../components/card";
+import { AddCardIcon } from "../components/AddCardIcon";
 
 export const Route = createFileRoute("/")({
     component: RouteComponent,
 });
 
 function MainSection() {
+    const nav = useNavigate();
     const dm = new DataManager();
     // get queue but limit it
     const queue = dm.getCardsInQueue();
@@ -22,13 +24,20 @@ function MainSection() {
                     <div className="cards-left">{queue.length} cards</div>
                     <p>in Queue</p>
                 </div>
-                <MyButton>Quiz</MyButton>
+                <MyButton
+                    onClick={() => {
+                        nav({ to: "/quiz" });
+                    }}
+                >
+                    Quiz
+                </MyButton>
             </div>
         </div>
     );
 }
 
 function DeckLibrary() {
+    const nav = useNavigate();
     const dm = new DataManager();
     const decks = dm.readAllDecks();
     return (
@@ -37,7 +46,13 @@ function DeckLibrary() {
             <div className="deck-grid">
                 {decks.map((deck) => {
                     return (
-                        <div className="deck-cell interactive">
+                        <div
+                            className="deck-cell interactive"
+                            key={deck.id}
+                            onClick={() => {
+                                nav({ to: "/deck/" + deck.id });
+                            }}
+                        >
                             <div className="fan-container">
                                 <CardFan
                                     cards={deck.cards}
@@ -48,21 +63,11 @@ function DeckLibrary() {
                         </div>
                     );
                 })}
-                <div className="deck-cell interactive add-deck-button">
-                    <div className="add-button">
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth={2}
-                            aria-hidden="true"
-                        >
-                            <path d="M12 5v14M5 12h14" />
-                        </svg>
-                    </div>
-                    <h3>Add Deck</h3>
-                </div>
+                <AddCardIcon
+                    onClick={() => {
+                        nav({ to: "/add-deck" });
+                    }}
+                />
             </div>
         </div>
     );

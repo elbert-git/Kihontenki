@@ -1,0 +1,17 @@
+.deck-page-root {
+    padding: 0.5rem 0.5rem;
+}
+
+.deck-page-root .card-grid {
+    margin-top: 0.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.deck-page-root .card-grid .card-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.5rem;
+}
