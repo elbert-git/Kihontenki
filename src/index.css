@@ -1,116 +1,120 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
 
 :root {
-  --app-width: 800px;
-  /* colors */
-  --main-green: #1edb8c;
-  --teal: #3efff3;
+    --card-border-radius: 1rem;
+    --app-width: 800px;
+    /* colors */
+    --main-green: #1edb8c;
+    --teal: #3efff3;
 }
 
 * {
-  /* defaults */
-  padding: 0;
-  margin: 0;
-  box-sizing: border-box;
-  /* font */
-  font-family: "Inter", sans-serif;
-  font-optical-sizing: auto;
-  font-style: normal;
+    /* defaults */
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    /* font */
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
 }
 
 html {
-  height: 100dvh;
-  display: flex;
-  justify-content: center;
-  background-color: var(--main-green);
+    height: 100dvh;
+    display: flex;
+    justify-content: center;
+    background-color: var(--main-green);
 }
 body {
-  width: 100%;
-  max-width: var(--app-width);
+    width: 100%;
+    max-width: var(--app-width);
 }
 
 /* effects */
 .interactive {
-  transition: 0.3s;
-  cursor: pointer;
-  transform: scale(1);
+    transition: 0.3s;
+    cursor: pointer;
+    transform: scale(1);
 }
 
 .interactive:hover {
-  transform: scale(1.01);
+    transform: scale(1.01);
 }
 
 .interactive:active {
-  transform: scale(0.95);
+    transform: scale(0.95);
 }
 
 .drop-shadow {
-  filter: drop-shadow(-5px 7px 0px #00000081);
+    filter: drop-shadow(-5px 7px 0px #00000081);
 }
 
 .my-button {
-  font-weight: 700;
-  border-radius: 0.5rem;
-  padding: 0.5rem;
-  font-size: 1.25rem;
-  background-color: var(--teal);
-  border: 5px black solid;
+    font-weight: 700;
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    font-size: 1.25rem;
+    background-color: var(--teal);
+    border: 5px black solid;
 }
 
 /* card */
 .card-root {
-  perspective: 800px;
+    perspective: 800px;
 }
 .card-root .card {
-  background-color: var(--main-green);
-  border: 3px solid black;
-  border-radius: 1rem;
-  aspect-ratio: 3/4;
-  position: relative;
-  transform-style: preserve-3d;
+    background-color: var(--main-green);
+    border: 3px solid black;
+    border-radius: 1rem;
+    aspect-ratio: 3/4;
+    position: relative;
+    transform-style: preserve-3d;
 }
 
 .card-root .card .front-root {
-  border-radius: 1rem;
-  background-color: var(--main-green);
-  height: 100%;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
+    border-radius: var(--card-border-radius);
+    background-color: var(--main-green);
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
 }
 
 .card-root .card .back-root {
-  border-radius: 1rem;
-  background-color: var(--main-green);
-  height: 100%;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: absolute;
-  top: 0;
-  left: 0;
-  inset: 0;
-  backface-visibility: hidden;
-  transform: rotateY(180deg);
+    border-radius: 1rem;
+    background-color: var(--main-green);
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    inset: 0;
+    backface-visibility: hidden;
+    transform: rotateY(180deg);
 }
 
 .card-fan-root {
-  height: 100%;
-  position: relative;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .card-fan-root .card-holder {
-  height: 100%;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  position: absolute;
-  top: 0px;
-  left: 0px;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 0px;
+    left: 50%;
 }

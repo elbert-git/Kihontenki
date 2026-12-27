@@ -1,0 +1,3 @@
+---random todos
+> cards to have optional flag to remove drop shadows
+> cards at smaller document widths should have smaller ems
