@@ -64,8 +64,10 @@ function DeckLibrary() {
                     );
                 })}
                 <AddCardIcon
+                    text="Add Deck"
                     onClick={() => {
-                        nav({ to: "/add-deck" });
+                        const newDeck = dm.createDeck("new deck");
+                        nav({ to: "/deck/" + newDeck.id });
                     }}
                 />
             </div>

@@ -48,12 +48,24 @@ export default class DataManager {
         return null;
     }
     createDeck(name: string) {
-        this.cache.decks.push({ id: crypto.randomUUID(), name, cards: [] });
+        const newDeck = { id: crypto.randomUUID(), name, cards: [] };
+        this.cache.decks.push(newDeck);
+        return newDeck;
     }
     deleteDeck(id: string) {
         const decks = this.cache.decks.filter((deck) => {
             return deck.id !== id;
         });
+        this.saveToLocal();
+    }
+    updateDeck(id: string, change: { name?: string }) {
+        const changeKeys = Object.keys(change);
+        changeKeys.forEach((key) => {
+            (this.cache.decks.find((deckData) => deckData.id === id) as any)[
+                key
+            ] = (change as any)[key];
+        });
+        this.saveToLocal();
     }
     // ---
     getCardsInQueue() {

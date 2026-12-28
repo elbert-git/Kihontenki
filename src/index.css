@@ -138,3 +138,21 @@ body {
     width: 50%;
     height: 50%;
 }
+
+.card-editor-root h1 {
+    margin-top: 1rem;
+}
+
+.card-editor-root .input {
+    background-color: #deffe8;
+    border-radius: var(--card-border-radius);
+    width: 100%;
+    border: 3px solid black;
+    padding: 0.5rem;
+    height: 7rem;
+}
+
+.card-editor-root .save-button {
+    margin-top: 1.5rem;
+    width: 100%;
+}
