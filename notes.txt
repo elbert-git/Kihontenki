@@ -1,3 +1,36 @@
+--- completeing this round
+
+>>> deck page
+    deck page add card feature
+>>> header back button
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+>>> card page
+    delete and save button to work
+
+
+>>> disable feature
+
+>>> annoying vertical steps in padding
+
+
 ---random todos
 > cards to have optional flag to remove drop shadows
 > cards at smaller document widths should have smaller ems
+
+

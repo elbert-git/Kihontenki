@@ -4,6 +4,7 @@ import "../../styles/deckPage.css";
 import { Card } from "../../components/card";
 import { AddCardIcon } from "../../components/AddCardIcon";
 import { useEffect, useRef } from "react";
+import { MyDangerousButton } from "../../components/MyButton";
 
 export const Route = createFileRoute("/deck/$id")({
     component: RouteComponent,
@@ -31,6 +32,15 @@ function RouteComponent() {
             };
         }
     }, []);
+    // callbacks
+    const onDeleteButtonConfirmed = () => {
+        dm.deleteDeck(id);
+        nav({ to: "/" });
+    };
+    const onAddCardPressed = () => {
+        dm.addCardToDeck(id);
+    };
+
     return (
         <div className="deck-page-root">
             <input type="text" className="title-input" ref={titleInputRef} />
@@ -51,11 +61,17 @@ function RouteComponent() {
                 })}
                 <div className="card-cell add-card-button">
                     <AddCardIcon
-                        onClick={() => {}}
+                        onClick={onAddCardPressed}
                         text="Add Card"
                     ></AddCardIcon>
                 </div>
             </div>
+            <MyDangerousButton
+                className="delete-button"
+                onConfirmed={onDeleteButtonConfirmed}
+            >
+                Delete Deck
+            </MyDangerousButton>
         </div>
     );
 }

@@ -1,6 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type TextareaHTMLAttributes } from "react";
 import DataManager from "../data/dataManager";
-import { MyButton } from "./MyButton";
+import { MyButton, MyDangerousButton } from "./MyButton";
 
 export function CardEditor(props: { deckId: string; cardId: string }) {
     // get data
@@ -8,8 +8,8 @@ export function CardEditor(props: { deckId: string; cardId: string }) {
     const deckData = dm.readDeck(props.deckId);
     const cardData = deckData!.cards.find((d) => d.id == props.cardId);
     // refs
-    const frontInput = useRef<HTMLInputElement>(null);
-    const backIput = useRef<HTMLInputElement>(null);
+    const frontInput = useRef<HTMLTextAreaElement>(null);
+    const backIput = useRef<HTMLTextAreaElement>(null);
     // use effect
     useEffect(() => {
         if (frontInput.current && backIput.current) {
@@ -37,18 +37,18 @@ export function CardEditor(props: { deckId: string; cardId: string }) {
     return (
         <div className="card-editor-root">
             <h1>Front</h1>
-            <input
-                className="input drop-shadow"
-                type="textarea"
-                ref={frontInput}
-            />
+            <textarea className="input drop-shadow" ref={frontInput} />
             <h1>Back</h1>
-            <input
-                className="input drop-shadow"
-                type="textarea"
-                ref={backIput}
-            />
+            <textarea className="input drop-shadow" ref={backIput} />
             <MyButton className="save-button">Save</MyButton>
+            <MyDangerousButton
+                className="delete-button"
+                onConfirmed={() => {
+                    console.log("dellll");
+                }}
+            >
+                Delete
+            </MyDangerousButton>
         </div>
     );
 }

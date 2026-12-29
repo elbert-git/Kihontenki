@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DeckIndexRouteImport } from './routes/deck/index'
 import { Route as DeckIdRouteImport } from './routes/deck/$id'
+import { Route as Dev_indexRouteImport } from './routes/dev/__index'
 import { Route as QuizIndexRouteImport } from './routes/quiz/index'
 import { Route as DeckIdCardIdRouteImport } from './routes/deck/$id_.$cardId'
 
@@ -30,6 +31,11 @@ const DeckIdRoute = DeckIdRouteImport.update({
   path: '/deck/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Dev_indexRoute = Dev_indexRouteImport.update({
+  id: '/dev/__index',
+  path: '/dev',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const QuizIndexRoute = QuizIndexRouteImport.update({
   id: '/quiz/',
   path: '/quiz/',
@@ -44,6 +50,7 @@ const DeckIdCardIdRoute = DeckIdCardIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/deck/$id': typeof DeckIdRoute
+  '/dev': typeof Dev_indexRoute
   '/deck/': typeof DeckIndexRoute
   '/quiz/': typeof QuizIndexRoute
   '/deck/$id/$cardId': typeof DeckIdCardIdRoute
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/deck/$id': typeof DeckIdRoute
+  '/dev': typeof Dev_indexRoute
   '/deck': typeof DeckIndexRoute
   '/quiz': typeof QuizIndexRoute
   '/deck/$id/$cardId': typeof DeckIdCardIdRoute
@@ -59,22 +67,31 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/deck/$id': typeof DeckIdRoute
+  '/dev/__index': typeof Dev_indexRoute
   '/deck/': typeof DeckIndexRoute
   '/quiz/': typeof QuizIndexRoute
   '/deck/$id_/$cardId': typeof DeckIdCardIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/deck/$id' | '/deck/' | '/quiz/' | '/deck/$id/$cardId'
+  fullPaths:
+    '/' | '/deck/$id' | '/dev' | '/deck/' | '/quiz/' | '/deck/$id/$cardId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/deck/$id' | '/deck' | '/quiz' | '/deck/$id/$cardId'
+  to: '/' | '/deck/$id' | '/dev' | '/deck' | '/quiz' | '/deck/$id/$cardId'
   id:
-    '__root__' | '/' | '/deck/$id' | '/deck/' | '/quiz/' | '/deck/$id_/$cardId'
+    | '__root__'
+    | '/'
+    | '/deck/$id'
+    | '/dev/__index'
+    | '/deck/'
+    | '/quiz/'
+    | '/deck/$id_/$cardId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DeckIdRoute: typeof DeckIdRoute
+  Dev_indexRoute: typeof Dev_indexRoute
   DeckIndexRoute: typeof DeckIndexRoute
   QuizIndexRoute: typeof QuizIndexRoute
   DeckIdCardIdRoute: typeof DeckIdCardIdRoute
@@ -103,6 +120,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DeckIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dev/__index': {
+      id: '/dev/__index'
+      path: '/dev'
+      fullPath: '/dev'
+      preLoaderRoute: typeof Dev_indexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/quiz/': {
       id: '/quiz/'
       path: '/quiz'
@@ -123,6 +147,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DeckIdRoute: DeckIdRoute,
+  Dev_indexRoute: Dev_indexRoute,
   DeckIndexRoute: DeckIndexRoute,
   QuizIndexRoute: QuizIndexRoute,
   DeckIdCardIdRoute: DeckIdCardIdRoute,
