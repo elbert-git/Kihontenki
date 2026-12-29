@@ -1,8 +1,7 @@
 --- completeing this round
 
->>> deck page
-    deck page add card feature
 >>> header back button
+
 
 
 

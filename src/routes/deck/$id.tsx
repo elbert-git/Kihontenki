@@ -3,7 +3,7 @@ import DataManager from "../../data/dataManager";
 import "../../styles/deckPage.css";
 import { Card } from "../../components/card";
 import { AddCardIcon } from "../../components/AddCardIcon";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MyDangerousButton } from "../../components/MyButton";
 
 export const Route = createFileRoute("/deck/$id")({
@@ -15,6 +15,12 @@ function RouteComponent() {
     const dm = new DataManager();
     const deckData = dm.readDeck(id);
     const nav = useNavigate();
+    // to force re-render
+    const [dumbState, setDumbState] = useState(false);
+    const forceReRender = () => {
+        setDumbState(!dumbState);
+    };
+
     // ref
     const titleInputRef = useRef<HTMLInputElement>(null);
     useEffect(() => {
@@ -39,6 +45,7 @@ function RouteComponent() {
     };
     const onAddCardPressed = () => {
         dm.addCardToDeck(id);
+        forceReRender();
     };
 
     return (
