@@ -1,6 +1,7 @@
 import { useEffect, useRef, type TextareaHTMLAttributes } from "react";
 import DataManager from "../data/dataManager";
 import { MyButton, MyDangerousButton } from "./MyButton";
+import { useNavigate } from "@tanstack/react-router";
 
 export function CardEditor(props: { deckId: string; cardId: string }) {
     // get data
@@ -10,6 +11,7 @@ export function CardEditor(props: { deckId: string; cardId: string }) {
     // refs
     const frontInput = useRef<HTMLTextAreaElement>(null);
     const backIput = useRef<HTMLTextAreaElement>(null);
+    const nav = useNavigate();
     // use effect
     useEffect(() => {
         if (frontInput.current && backIput.current) {
@@ -34,18 +36,32 @@ export function CardEditor(props: { deckId: string; cardId: string }) {
             };
         }
     }, []);
+    // callbacks
+    const onDeleteButtonClicked = () => {
+        dm.deleteCardInDeck(props.deckId, props.cardId);
+        nav({ to: `/deck/${props.deckId}` });
+    };
+    const onSaveButtonClicked = () => {
+        dm.updateCardContentInDeck(
+            props.deckId,
+            props.cardId,
+            frontInput.current!.value,
+            backIput.current!.value,
+        );
+        nav({ to: `/deck/${props.deckId}` });
+    };
     return (
         <div className="card-editor-root">
             <h1>Front</h1>
             <textarea className="input drop-shadow" ref={frontInput} />
             <h1>Back</h1>
             <textarea className="input drop-shadow" ref={backIput} />
-            <MyButton className="save-button">Save</MyButton>
+            <MyButton className="save-button" onClick={onSaveButtonClicked}>
+                Save & Return
+            </MyButton>
             <MyDangerousButton
                 className="delete-button"
-                onConfirmed={() => {
-                    console.log("dellll");
-                }}
+                onConfirmed={onDeleteButtonClicked}
             >
                 Delete
             </MyDangerousButton>

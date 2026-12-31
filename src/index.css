@@ -164,11 +164,11 @@ body {
 }
 
 .card-editor-root .save-button {
-    margin-top: 1.5rem;
+    margin-top: 1.75rem;
     width: 100%;
 }
 
 .card-editor-root .delete-button {
-    margin-top: 0.5rem;
+    margin-top: 1rem;
     width: 100%;
 }

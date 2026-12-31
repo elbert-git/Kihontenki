@@ -98,6 +98,23 @@ export default class DataManager {
             });
         this.saveToLocal();
     }
+    deleteCardInDeck(deckId: string, cardId: string) {
+        const deckData = this.cache.decks.find((d) => d.id == deckId)!;
+        deckData.cards = deckData.cards.filter((c) => c.id != cardId);
+        this.saveToLocal();
+    }
+    updateCardContentInDeck(
+        deckId: string,
+        cardId: string,
+        cardFront: string,
+        cardBack: string,
+    ) {
+        const deckData = this.cache.decks.find((d) => d.id == deckId)!;
+        const cardData = deckData.cards.find((c) => c.id == cardId)!;
+        cardData.front = cardFront;
+        cardData.back = cardBack;
+        this.saveToLocal();
+    }
     // ------------------------------------- dev methods
     dev_replaceWithDummyData() {
         this.cache = dummyData;

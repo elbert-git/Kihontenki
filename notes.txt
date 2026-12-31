@@ -2,30 +2,16 @@
 
 >>> header back button
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 >>> card page
     delete and save button to work
 
 
 >>> disable feature
+    > in card page
+    > in deck page
 
 >>> annoying vertical steps in padding
+
 
 
 ---random todos

@@ -3,13 +3,18 @@ import {
     type MouseEventHandler,
     useState,
     useEffect,
+    type CSSProperties,
 } from "react";
 
 export function MyButton(props: {
     children: ReactNode;
     className?: string;
+    fillWidth?: boolean;
     onClick?: MouseEventHandler<HTMLButtonElement>;
 }) {
+    const style: CSSProperties = {
+        width: props.fillWidth ? "100%" : "",
+    };
     const clickFunc =
         props.onClick ??
         (() => {
@@ -17,6 +22,7 @@ export function MyButton(props: {
         });
     return (
         <button
+            style={style}
             className={`my-button interactive drop-shadow ${props.className}`}
             onClick={clickFunc}
         >
@@ -28,6 +34,7 @@ export function MyButton(props: {
 export function MyDangerousButton(props: {
     children: ReactNode;
     className?: string;
+    fillWidth?: boolean;
     onConfirmed?: Function;
 }) {
     const defaultMax = 4;
@@ -46,8 +53,12 @@ export function MyDangerousButton(props: {
                   };
         }
     }, [count]);
+    const style: CSSProperties = {
+        width: props.fillWidth ? "100%" : "",
+    };
     return (
         <button
+            style={style}
             className={`my-dangerous-button interactive drop-shadow ${props.className}`}
             onClick={clicked}
         >
